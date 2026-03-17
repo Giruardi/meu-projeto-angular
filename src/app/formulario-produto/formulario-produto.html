@@ -1,0 +1,28 @@
+<div style="padding: 20px; border: 2px solid #3b82f6; border-radius: 12px; max-width: 400px; font-family: sans-serif;">
+  
+  <h3>Você está cadastrando: {{ nome }}</h3>
+
+  <div style="margin-bottom: 10px;">
+    <label>Nome:</label>
+    <input type="text" [(ngModel)]="nome" style="width: 100%; padding: 8px;">
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <label>Preço:</label>
+    <input type="number" [(ngModel)]="preco" style="width: 100%; padding: 8px;">
+  </div>
+
+  <button [disabled]="nome === ''" (click)="salvar()" style="width: 100%; padding: 10px; background: #3b82f6; color: white; border: none; cursor: pointer;">
+    Salvar
+  </button>
+
+  <hr>
+
+  @for (p of listaProdutos(); track p.nome) {
+    <div style="margin-top: 10px; padding: 10px; border: 1px solid #ddd;">
+      <p [class.caro]="p.preco > 500">
+        Produto: {{ p.nome }} - {{ p.preco | currency:'BRL' }}
+      </p>
+    </div>
+  }
+</div>

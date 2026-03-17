@@ -1,0 +1,41 @@
+<app-card-produto 
+  nome="Teclado Mecânico" 
+  [preco]="250" 
+  [disponivel]="true"
+  (comprarProduto)="tratarCompra($event)">
+</app-card-produto>
+
+<app-card-produto 
+  nome="Mouse Gamer" 
+  [preco]="120" 
+  [disponivel]="false"
+  (comprarProduto)="tratarCompra($event)">
+</app-card-produto>
+
+<app-card-produto 
+  nome="Mousepad XL" 
+  [preco]="50"
+  [disponivel]="true"
+  (comprarProduto)="tratarCompra($event)">
+</app-card-produto>
+
+<app-card-produto 
+nome="Teclado" 
+[preco]="250" 
+(comprarProduto)="tratarCompra($event)"></app-card-produto>
+
+
+
+  <app-header></app-header>
+
+<main style="padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+  
+  <app-formulario-produto></app-formulario-produto>
+
+  <hr style="width: 100%; border: 1px solid #eee;">
+
+  <app-home></app-home>
+
+</main>
+
+<app-footer></app-footer>

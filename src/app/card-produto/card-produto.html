@@ -1,0 +1,10 @@
+<div style="border: 1px solid #ccc; padding: 10px; margin: 10px; border-radius: 8px;">
+  <h3>Produto: {{ nome() }}</h3>
+  <p>Preço: {{ preco() | currency:'BRL' }}</p>
+
+  <p [style.color]="disponivel() ? 'green' : 'red'">
+    Status: {{ disponivel() ? 'Em estoque' : 'Indisponível' }}
+  </p>
+
+  <button (click)="comprar()">COMPRAR</button>
+</div>
